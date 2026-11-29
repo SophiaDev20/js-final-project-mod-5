@@ -23,12 +23,12 @@ searchForm.addEventListener('submit', (e) => {
 async function fetchMovies(searchTerm) { //function doesn't have to be main. Can be explicit to help understand it. Pass in a variable, it actually doesn't have to be the exact same. It could be term This is making more sense!! :)
   //showSkeletons() //showing the skeleton loading state?
 
-  const res = await fetch ("https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}")
+  const res = await fetch (`https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`)
   const data = await res.json()
 
   if (data.Response === 'True') {
-    currentMovies = data.Search 
-    resultsInfo.textContext = 'Showing: ${searchTerm}'
+    currentMovies = data.Search; 
+    resultsInfo.textContent = `Showing: ${searchTerm}`
     sortSelect.value = 'default'
     displayMovies(currentMovies) //always call the next function inside the current function we're in. So in fetchMovies, we're going to call displayMovies and pass in currentMovies
   }
@@ -49,13 +49,14 @@ function displayMovies(movies) { //the "movies" doesn't have to say exactly that
   return `
   <div class="movie-card">        
       ${poster ? `<img class="movie-card__img"
-            src="${poster}"
-            alt="${movie.Title}">` : 
+            src='${poster}'
+            alt='${movie.Title}'>` : 
       `<div class="movie-card__poster-placeholder">
           <h2 class="movie-card__title">${movie.Title}</h2>
           <p class="movie-card__year">${movie.Year}</p>
-        </div>`}
-        `
+          </div>`}
+        </div>`
+        
 }).join('')
 
   moviesGrid.innerHTML = movieResults;
@@ -71,16 +72,16 @@ function sortMovies(sortType) { //this can be any variable you want, sorting, et
   let sortedMovies = [...currentMovies];
   //the spread operator is basically making a photocopy of currentMovies instead of scribbling on the original page. That way, when you switch it back to default, it shows the original untouched page. 
 
-if (sortType === 'A - Z') {
+if (sortType === 'a-z') {
   sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title))
 }
-else if (sortType === 'Z - A') {
+else if (sortType === 'z-a') {
   sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title))
 }
-else if (sortType === 'Newest') {
+else if (sortType === 'newest') {
   sortedMovies.sort((a, b) => Number(b.Year) - Number(a.Year))
 }
-else if (sortType === 'Oldest') {
+else if (sortType === 'oldest') {
   sortedMovies.sort((a, b) => Number(a.Year) - Number(b.Year))
 }
 
@@ -89,23 +90,24 @@ displayMovies(sortedMovies)
 }
 
 
- /*
+//spinner/loading state
+
+fetchMovies('Star Wars')
+
+ 
 
 
 
   
 
-main()
 
-function movieHTML(movie) {
-  return `<div class="movie-card">        
-      ${poster} ? <img class="movie-card__img"
-            src="${poster}"
-            alt="${movie.Title}"> : <div class="movie-card__poster-placeholder">
-          <h2 class="movie-card__title">${movie.Title}</h2>
-          <p class="movie-card__year">${movie.Year}</p>
-        </div>`
-}
-*/
 
+//function movieHTML(movie) {
+  //return <div class="movie-card">        
+    //  ${poster} ? <img class="movie-card__img"
+      //      src="${poster}"
+        //    alt="${movie.Title}"> : <div class="movie-card__poster-placeholder">
+         // <h2 class="movie-card__title">${movie.Title}</h2>
+         // <p class="movie-card__year">${movie.Year}</p>
+        //</div>
 
