@@ -1,6 +1,7 @@
 //API_KEY 5679cf0
 // https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}
 
+const loading = document.getElementById("loading");
 const API_KEY = "5679cf0";
 const searchForm = document.querySelector("#searchForm");
 const searchInput = document.querySelector("#searchInput");
@@ -21,24 +22,29 @@ searchForm.addEventListener("submit", (e) => {
 
 // Fetch movies from API
 async function fetchMovies(searchTerm) {
-    const res = await fetch(
-      `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
-    const data = await res.json();
+  loading.style.display = "flex";
 
-    if (data.Response === "True") {
-      currentMovies = data.Search;
-      resultsInfo.textContent = `Showing: ${searchTerm}`;
-      sortSelect.value = "default";
-      displayMovies(currentMovies); // Display the movies
-    } else {
-      resultsInfo.textContent = `Showing: ${searchTerm}`;
-      moviesGrid.innerHTML = "<p>No movies found.</p>";
-      currentMovies = [];
-    }
+  moviesGrid.innerHTML = "";
+
+  await new Promise(resolve => setTimeout(resolve, 2000));
+  const res = await fetch(
+    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`,
+  );
+  const data = await res.json();
+
+  if (data.Response === "True") {
+    currentMovies = data.Search;
+    resultsInfo.textContent = `Showing: ${searchTerm}`;
+    sortSelect.value = "default";
+    displayMovies(currentMovies); // Display the movies
+  } else {
+    resultsInfo.textContent = `Showing: ${searchTerm}`;
+    moviesGrid.innerHTML = "<p>No movies found.</p>";
+    currentMovies = [];
+  }
+  //Then, once the API request finishes and you've displayed the results, hide the spinner:
+  loading.style.display = "none";
 }
-
-
-
 
 //display movies
 function displayMovies(movies) {
@@ -48,18 +54,20 @@ function displayMovies(movies) {
       const poster = movie.Poster !== "N/A" ? movie.Poster : "";
 
       return `
-  <div class="movie-card">        
+  <div class="movie-card">  
+      
       ${
         poster
           ? `<img class="movie-card__img"
             src='${poster}'
             alt='${movie.Title}'>`
           : `<div class="movie-card__poster-placeholder">
-          <h2 class="movie-card__title">${movie.Title}</h2>
-          <p class="movie-card__year">${movie.Year}</p>
           </div>`
       }
-        </div>`;
+ <h2 class="movie-card__title">${movie.Title}</h2>
+          <p class="movie-card__year">${movie.Year}</p> 
+        </div>
+        `;
     })
     .join("");
 
@@ -92,11 +100,4 @@ function sortMovies(sortType) {
 
 fetchMovies("Marvel");
 
-//function movieHTML(movie) {
-//return <div class="movie-card">
-//  ${poster} ? <img class="movie-card__img"
-//      src="${poster}"
-//    alt="${movie.Title}"> : <div class="movie-card__poster-placeholder">
-// <h2 class="movie-card__title">${movie.Title}</h2>
-// <p class="movie-card__year">${movie.Year}</p>
-//</div>
+//spinner/loading state
