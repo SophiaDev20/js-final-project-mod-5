@@ -100,5 +100,3 @@ function sortMovies(sortType) {
 }
 
 fetchMovies("Marvel");
-
-//spinner/loading state
